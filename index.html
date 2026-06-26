@@ -216,7 +216,7 @@
 
 
 <section class="section hero">
-  <div class="container is-max-desktop" style="width: 1500px; max-width: none;">
+  <div class="container container-with-table">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Results</h2>
@@ -224,6 +224,7 @@
           <p class="subtitle has-text-centered">
             OpenWebText unconditional generation
           </p>
+          <div class="table-wrapper">
           <table>
             <thead>
               <tr>
@@ -272,10 +273,11 @@
               </tr>
             </tbody>
           </table>
+          </div>
           <p class="subtitle has-text-centered">
             QM9 molecule generation
           </p>
-          <img src="static/images/qm9_topk_random_counts_vs_steps.png" width="960px" alt="QM9 results visualization" loading="lazy"/>
+          <img src="static/images/qm9_topk_random_counts_vs_steps.png" class="results-image" alt="QM9 results visualization" loading="lazy"/>
         </div>
       </div>
     </div>

@@ -28,6 +28,42 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Prevent horizontal page overflow on small screens */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Responsive media */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.results-image {
+  width: 960px;
+  max-width: 100%;
+}
+
+/* Horizontally scrollable wrapper for wide tables */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper table {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Keep long MathJax equations from overflowing the viewport */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
 body {
   font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--text-primary);
