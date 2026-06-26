@@ -28,10 +28,10 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Prevent horizontal page overflow on small screens */
+/* Allow the page to scroll horizontally if content is wider than the viewport */
 html, body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: auto;
 }
 
 /* Responsive media */
