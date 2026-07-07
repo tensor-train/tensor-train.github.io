@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <!-- Primary Meta Tags -->
-  <meta name="title" content="Tensor-Train Joint Modeling for Few-Step Masked Diffusion - Byoungkwon Kim, Minhyuk Sung">
+  <meta name="title" content="Tensor-Train Joint Modeling for Few-Step Discrete Diffusion - Byoungkwon Kim, Minhyuk Sung">
   <meta name="description" content="A tensor-decomposition framework (CPD and TTD) for explicit joint distribution modeling in discrete diffusion, improving few-step generation quality.">
   <meta name="keywords" content="machine learning, probabilistic modeling, tensor decomposition, discrete diffusion, generative models, few-step generation, tensor-train decomposition">
   <meta name="author" content="Byoungkwon Kim, Minhyuk Sung">
   <meta name="robots" content="index, follow">
   <meta name="language" content="English">
   
-  <!-- TODO: Set article published time -->
-  <meta property="article:published_time" content="2026-06-01T00:00:00.000Z">
+  <meta property="article:published_time" content="2026-07-04T00:00:00.000Z">
   <meta property="article:author" content="Byoungkwon Kim">
   <meta property="article:section" content="Research">
   <meta property="article:tag" content="probabilistic modeling">
@@ -21,14 +20,12 @@
   <meta property="article:tag" content="discrete diffusion">
 
   <!-- Academic/Research Specific -->
-  <meta name="citation_title" content="Tensor-Train Joint Modeling for Few-Step Masked Diffusion">
+  <meta name="citation_title" content="Tensor-Train Joint Modeling for Few-Step Discrete Diffusion">
   <meta name="citation_author" content="Kim, Byoungkwon">
   <meta name="citation_author" content="Sung, Minhyuk">
-  <!-- TODO: Set article published time -->
-  <meta name="citation_publication_date" content="2026-06-01">
+  <meta name="citation_publication_date" content="2026-07-04">
   <meta name="citation_conference_title" content="arXiv">
-  <!-- TODO: Add pdf URL -->
-  <meta name="citation_pdf_url" content="https://YOUR_DOMAIN.com/static/pdfs/paper.pdf">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2607.03788">
   
   <!-- Additional SEO -->
   <meta name="theme-color" content="#2563eb">
@@ -44,7 +41,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
 
-  <title>Tensor-Train Joint Modeling for Few-Step Masked Diffusion</title>
+  <title>Tensor-Train Joint Modeling for Few-Step Discrete Diffusion</title>
   
   <!-- Favicon and App Icons -->
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
@@ -100,13 +97,15 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <!-- TODO: Replace with your paper title -->
-            <h1 class="title is-1 publication-title">Tensor-Train Joint Modeling for Few-Step Masked Diffusion</h1>
+            <h1 class="title is-1 publication-title">Tensor-Train Joint Modeling for Few-Step Discrete Diffusion</h1>
             <div class="is-size-5 publication-authors">
               <span class="author-block">
                 <span>Byoungkwon Kim</span>,</span>
                 <span class="author-block">
                   <a href="https://mhsung.github.io/" target="_blank">Minhyuk Sung</a></span>
+                  <br/>
+                  <span><a href="mailto:ssamt@kaist.ac.kr">ssamt@kaist.ac.kr</a>, 
+                  <a href="mailto:mhsung@kaist.ac.kr">mhsung@kaist.ac.kr</a></span>
                   </div>
 
                   <div class="is-size-5 publication-authors">
@@ -115,9 +114,8 @@
 
                   <div class="column has-text-centered">
                     <div class="publication-links">
-                         <!-- TODO: Update with your arXiv paper ID -->
                       <span class="link-block">
-                        <a href="https://arxiv.org/pdf/<ARXIV PAPER ID>.pdf" target="_blank"
+                        <a href="https://arxiv.org/pdf/2607.03788" target="_blank"
                         class="external-link button is-normal is-rounded is-dark">
                         <span class="icon">
                           <i class="fas fa-file-pdf"></i>
@@ -126,9 +124,8 @@
                     </a>
                   </span>
 
-                  <!-- TODO: Replace with your GitHub repository URL -->
                   <span class="link-block">
-                    <a href="https://github.com/YOUR REPO HERE" target="_blank"
+                    <a href="https://github.com/ssamt/tensor-train" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fab fa-github"></i>
@@ -137,9 +134,8 @@
                   </a>
                 </span>
 
-                <!-- TODO: Update with your arXiv paper ID -->
                 <span class="link-block">
-                  <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
+                  <a href="https://arxiv.org/abs/2607.03788" target="_blank"
                   class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                     <i class="ai ai-arxiv"></i>
@@ -169,7 +165,7 @@
 </section>
 
 <!-- Paper abstract -->
-<section class="section hero">
+<section class="section hero is-light">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
@@ -189,24 +185,38 @@
 <!-- End paper abstract -->
 
 
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Problem</h2>
+        <div class="content has-text-justified">
+          <p>
+            Masked diffusion models (MDM) represent the conditional clean distribution with marginal probabilities.
+            $$ p_\theta(\boldsymbol{x} | \boldsymbol{x}_t) = \prod_{i=1}^{N} p_\theta(x^i | \boldsymbol{x}_t) $$
+            <i>This ignores any interdependence between tokens, causing large degradations in few-step regime.</i>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <section class="section hero is-light">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">Method</h2>
+        <h2 class="title is-3">Background</h2>
         <div class="content has-text-justified">
           <p>
-            The joint distribution of tokens is modeled via tensor decomposition (CPD and TTD each):
-            $$p_\theta(\boldsymbol{x} | \boldsymbol{x}_t) = \sum_{\alpha=1}^{r} w^{(\alpha)}_\theta(\boldsymbol{x}_t) \prod_{i=1}^{N} p^{(\alpha, i)}_\theta(x^i | \boldsymbol{x}_t)$$
-            $$p_\theta(\boldsymbol{x} | \boldsymbol{x}_t) = \tfrac{1}{r} \boldsymbol{1}_r^{\top}\, \boldsymbol{G}_{1,\theta}(x^1 | \boldsymbol{x}_t)\, \boldsymbol{G}_{2,\theta}(x^2 | \boldsymbol{x}_t) \cdots \boldsymbol{G}_{N,\theta}(x^N | \boldsymbol{x}_t)\, \boldsymbol{1}_r$$
-          </p>
-          <p>
-            It is trained by minimizing the negative log-likelihood of the joint distribution:
-            $$\mathcal{L}_{\text{NLL}} = \mathbb{E}_{t \sim U(0,1),\; \boldsymbol{x} \sim p(\boldsymbol{x}),\; \boldsymbol{x}_t \sim q(\boldsymbol{x}_t | \boldsymbol{x})} \!\left[-\log p_\theta(\boldsymbol{x} | \boldsymbol{x}_t)\right]$$
-          </p>
-          <p>
-            We efficiently sample from the joint distribution via iterative marginal inference:
-            $$p(x^{i_1}, \ldots, x^{i_K} | \boldsymbol{x}_t) = \prod_{j=1}^{K} p(x^{i_j} | x^{i_1}, \ldots, x^{i_{j-1}}, \boldsymbol{x}_t)$$
+            Masked Diffusion Models (MDM): a discrete diffusion model whose forward process is an absorbing process.
+            $$ q(x_t^i | \boldsymbol{x}) = t\,\delta_{m}(x_t^i) + (1-t)\,\delta_{x^i}(x_t^i) $$
+            It is trained to predict the clean sequence:
+            $$ \mathcal{L}_{\text{NLL}} = \mathbb{E} \left[-\log p_\theta(\boldsymbol{x} | \boldsymbol{x}_t)\right] $$
+            Which with the independence assumption becomes:
+            $$ \mathcal{L}_{\text{marginal}} = \mathbb{E}\!\left[\sum_{i=1}^{N} -\log p_\theta(x^i | \boldsymbol{x}_t)\right] $$
+            Generation proceeds by initializing a fully masked sequence and iteratively unmasking tokens until a clean, mask-free sequence is obtained. In few-step generation, it must generate multiple tokens in a single step, which causes the joint dependence error.
           </p>
         </div>
       </div>
@@ -216,15 +226,82 @@
 
 
 <section class="section hero">
-  <div class="container container-with-table">
+  <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
+        <h2 class="title is-3">Joint Probability Modeling</h2>
+        <div class="content has-text-justified">
+          <p>
+            <b>Key Idea:</b> We consider the true distribution \(p(\boldsymbol{x} | \boldsymbol{x}_t)\) as an \(N\)-dimensional tensor of size \(V^N\) and model it with tensor decomposition methods.
+          </p>
+          <img src="static/images/cpd.png" width="400" style="display: block; margin: 0 auto;" alt="Canonical Polyadic Decomposition" loading="lazy"/>
+          <br/>
+          <p>
+            <b>Canonical Polyadic Decomposition (CPD)</b>: approximation by sum of \(r\) rank-1 tensors.
+            $$ p_\theta(\boldsymbol{x} | \boldsymbol{x}_t) = \sum_{\alpha=1}^{r} w^{(\alpha)}_\theta(\boldsymbol{x}_t) \prod_{i=1}^{N} p^{(\alpha, i)}_\theta(x^i | \boldsymbol{x}_t) $$
+          </p>
+          <img src="static/images/ttd.png" width="400" style="display: block; margin: 0 auto;" alt="Tensor-Train Decomposition" loading="lazy"/>
+          <br/>
+          <p>
+            <b>Tensor-Train Decomposition (TTD)</b>: approximation by sequence of \(N\) cores of size \(V \times r_{i-1} \times r_i\) with each entry being the product of the corresponding matrix slices.
+            $$ p_\theta(\boldsymbol{x} | \boldsymbol{x}_t) = \tfrac{1}{r} \boldsymbol{1}_r^{\top}\, \boldsymbol{G}_{1,\theta}(x^1 | \boldsymbol{x}_t)\, \boldsymbol{G}_{2,\theta}(x^2 | \boldsymbol{x}_t) \cdots \boldsymbol{G}_{N,\theta}(x^N | \boldsymbol{x}_t)\, \boldsymbol{1}_r $$
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Why Tensor Trains?</h2>
+        <div class="content has-text-justified">
+          <p>
+            For tensor \(\boldsymbol{A}\), take its flattening:
+            $$ \boldsymbol{A}_i\!\bigl([\nu_1, \ldots, \nu_i],\,[\nu_{i+1}, \ldots, \nu_N]\bigr) = \boldsymbol{A}(\nu_1, \ldots, \nu_N) $$
+            Then the minimum TT-rank required at position \(i\) to represent \(\boldsymbol{A}\) is \(\text{rank}(\boldsymbol{A}_i)\), which can be interpreted as the amount of dependence across the position.
+            For sequential domains where local dependencies dominate, \(r_i = \text{rank}(\boldsymbol{A}_i)\) can remain small, allowing rank-efficient approximation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Training & Sampling</h2>
+        <div class="content has-text-justified">
+          <p>
+            Like MDM, it is trained to predict the clean sequence with \(\mathcal{L}_{\text{NLL}}\), but with \(p_\theta(\boldsymbol{x} | \boldsymbol{x}_t)\) computed directly from the tensor decomposition formulation.
+          </p>
+          <p>
+            For efficient sampling, we use iterative marginal inference. For any ordering \(i_1, i_2, \ldots, i_K\):
+            $$ p(x^{i_1}, \ldots, x^{i_K} | \boldsymbol{x}_t) = \prod_{j=1}^{K} p(x^{i_j} | x^{i_1}, \ldots, x^{i_{j-1}}, \boldsymbol{x}_t) $$
+            which can be sampled efficiently.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section hero is-light">
+  <div class="container container-with-table">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
         <h2 class="title is-3">Results</h2>
         <div class="content" >
           <p class="subtitle has-text-centered">
             OpenWebText unconditional generation
           </p>
-          <div class="table-wrapper">
           <table>
             <thead>
               <tr>
@@ -273,11 +350,42 @@
               </tr>
             </tbody>
           </table>
-          </div>
+          <br/><br/>
           <p class="subtitle has-text-centered">
             QM9 molecule generation
           </p>
           <img src="static/images/qm9_topk_random_counts_vs_steps.png" class="results-image" alt="QM9 results visualization" loading="lazy"/>
+          <br/><br/>
+          <br/><br/>
+          <p style="font-size: medium;">
+            Both CPD and TTD work well for short sequence generation (QM9), but only TTD scales for long sequences (OpenWebText), due to its advantages in modeling local dependencies.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Pitfall of RoPE in Masked Diffusion (Appendix)</h2>
+        <div class="content has-text-justified">
+          <p>
+            Rotary Position Embedding (RoPE) incorporates positional information into the attention layer by "rotating" queries and keys by
+            $$ q_m=R^d_{\Theta, m} W_q x_m, k_n=R^d_{\Theta, n} W_k x_n $$
+            We have found, however, that this method should be used with care on MDMs. In the very first step of MDM generation, the input is a fully-masked sequence. Since default RoPE changes neither the token embeddings nor the values in attention layers, it loses its ability to distinguish between positions.
+          </p>
+          <p>
+            If the initial \(x_m=x\) is uniform across position, \(v_m=W_v x_m=W_v x=v\) is also uniform, and thus the output of attention layer
+            $$ o_m=\sum \limits_{n=1}^N a_{m,n}v_n=v\sum \limits_{n=1}^N a_{m,n}=v $$
+            also becomes uniform regardless of the attention weights \(a\). Indeed, we confirm that under this formulation, the outputted logits of the model are identical for every position in the first step.
+          </p>
+          <p>
+            This greatly affects the quality of all MDM-like sampling, including our baseline MDLM and our proposed methods. As a fix, we applied RoPE rotary matrices to values in addition to queries and keys in attention.
+          </p>
         </div>
       </div>
     </div>
@@ -295,12 +403,11 @@
           <span class="copy-text">Copy</span>
         </button>
       </div>
-      <pre id="bibtex-code"><code>@article{YourPaperKey2024,
-  title={Your Paper Title Here},
-  author={First Author and Second Author and Third Author},
-  journal={Conference/Journal Name},
-  year={2024},
-  url={https://your-domain.com/your-project-page}
+      <pre id="bibtex-code"><code>@article{kim2026tensortrainjointmodeling,
+    title={Tensor-Train Joint Modeling for Few-Step Discrete Diffusion}, 
+    author={Byoungkwon Kim and Minhyuk Sung},
+    journal={arXiv preprint arXiv:2607.03788},
+    year={2026},
 }</code></pre>
     </div>
 </section>
